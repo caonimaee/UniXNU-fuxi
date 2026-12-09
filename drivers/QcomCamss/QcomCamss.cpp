@@ -54,7 +54,6 @@ constexpr uint32_t kCtrlReset = kCommon + 0x4 * 0;   // write 1, wait, write 0
 constexpr uint32_t kCtrlClk = kCommon + 0x4 * 5;     // BIT(7) clock lane enable
 constexpr uint32_t kCtrlPwr = kCommon + 0x4 * 6;     // BIT(0) PWRDN_B, BIT(1) SHOW_REV_ID
 constexpr uint32_t kStatusBase = kCommon + 0xb0;     // status 12..15 hold the version
-constexpr uint32_t kPwrUp = 1u << 0;
 constexpr uint32_t kShowRev = 1u << 1;
 constexpr uint32_t kClkLane = 1u << 7;
 
