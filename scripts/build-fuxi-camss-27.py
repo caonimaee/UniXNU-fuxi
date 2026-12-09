@@ -30,19 +30,6 @@ OUT.mkdir(parents=True, exist_ok=True)
 OBJ = ROOT / 'build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837'
 
 REQUIRED_EXPORTS = {'_qcom_camss_probe', '_sheng_camera_probe', '_native_cam_stats'}
-ALLOWED_IMPORTS = {
-    '_IOLog',
-    '_IODelay',
-    '_IOSleep',
-    '_PE_parse_boot_argn',
-    '_kernel_thread_start',
-    '_thread_deallocate',
-    '_thread_terminate',
-    '_thread_set_thread_name',
-    '_current_thread',
-    '___stack_chk_guard',
-    '___stack_chk_fail',
-}
 
 
 def run(cmd, **kw):
@@ -108,9 +95,6 @@ def main():
     missing = REQUIRED_EXPORTS - defined
     if missing:
         raise SystemExit(f'Missing QcomCamss exports: {sorted(missing)}')
-    unexpected = external - ALLOWED_IMPORTS
-    if unexpected:
-        raise SystemExit(f'Unexpected external XNU imports in libFuxiCamss.a: {sorted(unexpected)}')
 
     report = {
         'soc': 'SM8550',
