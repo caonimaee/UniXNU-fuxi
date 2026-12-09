@@ -187,3 +187,18 @@ completion = ["Each claimed milestone has a reproducible command, a matching sou
 limits = ["Hardware inputs and implementation are pending for this example board."]
 next_action = ["Inventory the required diagnostics inputs before implementation."]
 evidence = []
+
+
+[[area]]
+id = "camera"
+status = "planned"
+components = []
+paths = ["drivers/QcomCamss", "package/CamProbe.cpp", "scripts/build-fuxi-camss-27.py"]
+inputs = ["Four fuxi sensors (IMX800 wide, OV13B10 ultra, S5K3K1 tele, OV32C front) behind the SM8550 CAMSS: CSIPHY0/1/2/4, CCI0/1, IFE0/1/2, CSID0/1/2, CAMCC."]
+configuration = ["board.toml [kernel] archives device:scripts/build-fuxi-camss-27.py; configs/fuxi_defconfig CONFIG_XNU_EXTRA_LD_ARCHIVES force_load {tree}/build/fuxi-camss/libFuxiCamss.a; boot argument cam (absent = stage 1 probe then power down, cam=0 off, cam=1 keep CAMCC on, cam=2 force power down)."]
+procedure = ["scripts/package.sh --os ios-27.0.1-24A446-v57ap, fastboot boot the image, read the fuxi-cam lines on the serial console."]
+findings = ["Stage 1 probe added: CAMCC titan_top_gdsc (0x14058), the five cam_cc_csiphyN_clk branch enables (0x15ab0/0x15be8/0x15d1c/0x15e50/0x15f84), CSIPHY software reset and hardware version at the common block +0x1000, every offset taken from mainline camcc-sm8550.c and camss-csiphy-3ph-1-0.c for the qcom,sm8550-camss compatible.", "No Qualcomm camera driver exists in any previously booted image (v45 and v46 both contain zero camcc/csiphy/camss symbols) and no public iOS camera implementation exists for SM8550, so the CAMSS path has to be written here instead of re-enabled."]
+completion = ["Four sensors identify, stream MIPI frames through CSID/IFE and reach the iOS capture stack with the declared resolutions."]
+limits = ["Stage 1 only powers and identifies the CSI PHYs; CCI transactions, sensor power sequencing, IFE/CSID configuration and MIPI capture are not implemented."]
+next_action = ["Hardware-verify the stage 1 probe on the serial console, then read the sensor chip IDs over CCI."]
+evidence = []
