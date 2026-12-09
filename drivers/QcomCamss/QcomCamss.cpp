@@ -99,7 +99,7 @@ void update32(volatile uint32_t *reg, uint32_t clear, uint32_t set) {
 
 // titan_top_gdsc: clear SW_COLLAPSE (bit 0), keep RETAIN_FF_ENABLE (bit 11),
 // then wait for the power-on status bit.
-bool powerDomainUp(Region &camcc, uint32_t *after) {
+bool powerDomainUp(Region &camcc, volatile uint32_t *after) {
     volatile uint32_t *reg = camcc.va + kTitanGdscr / 4;
     native_cam_stats[1] = *reg;
     update32(reg, 1u, 1u << 11);
@@ -109,7 +109,7 @@ bool powerDomainUp(Region &camcc, uint32_t *after) {
 }
 
 // Branch clock: enable bit 0, halt bit 31 clears once the source runs.
-bool branchOn(Region &camcc, uint32_t offset, uint32_t *after) {
+bool branchOn(Region &camcc, uint32_t offset, volatile uint32_t *after) {
     volatile uint32_t *reg = camcc.va + offset / 4;
     update32(reg, 0, 1u);
     const bool ok = waitBits(reg, 0x80000000u, 0, 100);
