@@ -39,6 +39,8 @@ extern "C" void native_keystore_probe(void);
 extern "C" void sheng_thermal_probe(void);
 extern "C" void sheng_cpufreq_probe(void);
 extern "C" void sheng_gpu_power_probe(void);
+// drivers/QcomCamss + package/CamProbe.cpp: stage 1 CAMSS probe (CAMCC + CSIPHY), own kernel thread
+extern "C" void sheng_camera_probe(void);
 extern "C" void fuxi_backlight_display_power(bool on);
 extern "C" void fuxi_cpufreq_display_power(bool on);
 extern "C" void fuxi_gpu_display_power(bool on);
@@ -977,6 +979,9 @@ void native_legacy_display_late_probe(void) {
                         // Bring up Xiaomi 13 ST FTM5 touch controller and V57AP IOHIDDevice digitizer before backboardd starts.
                         native_touch_probe();
                         native_hid_input_probe();
+                        // Camera stage 1: CAMCC titan_top_gdsc + the five CSIPHY branch clocks, reset and
+                        // hardware version, on its own kernel thread (package/CamProbe.cpp).
+                        sheng_camera_probe();
                         return;
                     }
                 }
