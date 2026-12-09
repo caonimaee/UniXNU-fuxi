@@ -36,6 +36,7 @@ archives = [
   "device:scripts/build-fuxi-touch-hid-27.py",
   "device:scripts/build-fuxi-usb-27.py",
   "device:scripts/build-fuxi-legacy-display-27.py",
+  "device:scripts/build-fuxi-camss-27.py",
 ]
 
 # The packaging script selects the defconfig of each OS profile from [package.defconfig].
